@@ -6,15 +6,15 @@
 export const componentCategories = {
   Ratings: [
     "star-rating-basic",
-    "star-rating-fractions",
-    "upvote-rating-basic",
-    "upvote-rating-animated",
-    "face-rating-basic",
-    "face-rating-gradient",
+    // "star-rating-fractions",
+    // "upvote-rating-basic",
+    // "upvote-rating-animated",
+    // "face-rating-basic",
+    // "face-rating-gradient",
   ],
   AnotherSampleCateogory: [
     // Example category for demonstration
-    "another-component-basic",
+    // "another-component-basic",
     "another-component-advanced",
   ],
   // ...add more categories and components as needed

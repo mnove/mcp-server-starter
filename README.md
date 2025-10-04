@@ -198,6 +198,20 @@ Simply add new categories to `src/lib/categories.ts`:
 export const componentCategories = {
   // Existing categories...
   Navigation: ["navbar", "sidebar", "breadcrumbs"],
+};
+
+## 🧰 Using VS Code
+
+This repository includes recommended VS Code launch and task configurations in `.vscode/` to make development easier.
+
+- Build the project from VS Code: run the "pnpm: build" task (or the "Launch built server (Node)" launch configuration which runs the build as a preLaunchTask).
+- Run the dev server with hot reload: use the "Run dev (tsx)" launch configuration or run the "pnpm: dev" task. This uses `pnpm run dev` which invokes `tsx watch src/server.ts`.
+- Attach a debugger: start the built server with the inspector enabled (e.g. `node --inspect dist/server.js`) and then use the "Attach to running Node (dist)" launch configuration to attach.
+
+If you don't have the recommended extensions, VS Code will suggest them based on `.vscode/extensions.json`.
+
+If anything doesn't work, run `pnpm install` and ensure you are opening the project at the repository root (`/usr/repos/mcp-server-starter`) in VS Code so the editor finds `package.json` and `node_modules`.
+
   DataDisplay: ["table", "card", "badge"],
 };
 ```

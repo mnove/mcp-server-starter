@@ -14,7 +14,7 @@ import { componentCategories } from "./lib/categories.js";
 
 // Initialize the MCP Server
 const server = new McpServer({
-  name: "your-mcp-server",
+  name: "benguino-mcp-server",
   version: "0.0.1",
 });
 
@@ -101,6 +101,8 @@ async function fetchComponentsByCategory(
     const component = allComponents.find((c) => c.name === componentName);
     if (!component) continue;
 
+    console.log(`Processing component: ${componentName}`);
+
     try {
       const componentDetails = await fetchComponentDetails(componentName);
       const componentContent = componentDetails.files[0]?.content;
@@ -127,6 +129,8 @@ async function fetchComponentsByCategory(
       const exampleDetailsList = await Promise.all(
         relevantExampleNames.map((name) => fetchExampleDetails(name))
       );
+
+      console.log("Example details list:", exampleDetailsList);
 
       const formattedExamples = exampleDetailsList
         .filter((details) => details !== null)

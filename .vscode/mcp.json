@@ -1,0 +1,10 @@
+{
+	"servers": {
+		"benguino-mcp-server": {
+			"type": "stdio",
+			"command": "node",
+			"args": ["/usr/repos/mcp-server-starter/dist/server.js"]
+		}
+	},
+	"inputs": []
+}

@@ -20,8 +20,25 @@ export async function fetchUIComponents() {
     }
     const data = await response.json();
 
-    return data.registry
-      .filter((item: any) => item.type === "registry:component")
+    // support registry.json files that use either `registry` or `items`
+    const entries: any[] = Array.isArray(data?.registry)
+      ? data.registry
+      : Array.isArray(data?.items)
+      ? data.items
+      : [];
+
+    if (!entries.length) {
+      console.warn("Registry file did not contain a 'registry' or 'items' array:", data);
+      return [];
+    }
+
+    return entries
+      .filter((item: any) => {
+        // tolerate different type naming conventions but exclude example entries
+        const t = item?.type;
+        if (!t || typeof t !== "string") return false;
+        return t.includes("component") && !t.includes("example");
+      })
       .map((item: any) => {
         try {
           return ComponentSchema.parse({
@@ -32,7 +49,8 @@ export async function fetchUIComponents() {
         } catch (parseError) {
           return null;
         }
-      });
+      })
+      .filter((v) => v !== null);
   } catch (error) {
     return [];
   }
@@ -68,18 +86,50 @@ export async function fetchComponentDetails(componentName: string) {
 export async function fetchExampleComponents() {
   try {
     const response = await fetch(mcpConfig.registryFileUrl);
+
+    if (!response.ok) {
+      throw new Error(
+        `Failed to fetch registry.json: ${response.statusText} - Status: ${response.status}`
+      );
+    }
+
     const data = await response.json();
 
-    return data.registry
-      .filter((item: any) => item.type === "registry:example")
+    // console.log("Fetched registry data:", data);
+
+    const entries: any[] = Array.isArray(data?.registry)
+      ? data.registry
+      : Array.isArray(data?.items)
+      ? data.items
+      : [];
+
+    if (!entries.length) {
+      console.error("Registry file did not contain a 'registry' or 'items' array:", data);
+      return [];
+    }
+
+    return entries
+      .filter((item: any) => {
+        const t = item?.type;
+        if (!t || typeof t !== "string") return false;
+        // accept types that identify as examples (be tolerant of naming)
+        return t.includes("example");
+      })
       .map((item: any) => {
-        return ExampleComponentSchema.parse({
-          name: item.name,
-          type: item.type,
-          description: item.description,
-          registryDependencies: item.registryDependencies,
-        });
-      });
+        try {
+          return ExampleComponentSchema.parse({
+            name: item.name,
+            type: item.type,
+            description: item.description,
+            registryDependencies: item.registryDependencies || item.dependencies || [],
+          });
+        } catch (parseError) {
+          // Skip entries that fail validation
+          console.warn("Skipping malformed example entry:", item, parseError);
+          return null;
+        }
+  })
+  .filter((v) => v !== null);
   } catch (error) {
     console.error("Error fetching example components:", error);
     return [];

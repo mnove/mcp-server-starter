@@ -1,0 +1,9 @@
+{
+  "name": "button-primary",
+  "type": "registry:component",
+  "files": [
+    {
+      "content": "// Component implementation"
+    }
+  ]
+}

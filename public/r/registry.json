@@ -1,0 +1,25 @@
+{
+  "$schema": "http://localhost:3000/schema/registry.json",
+  "name": "benguino-mcp-server",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "hello-world",
+      "type": "component",
+      "title": "Hello World",
+      "description": "A simple hello world component.",
+      "registryDependencies": [
+        "button",
+        "@acme/input-form",
+        "https://example.com/r/foo"
+      ],
+      "dependencies": ["is-even@3.0.0", "motion"],
+      "files": [
+        {
+          "path": "registry/new-york/hello-world/hello-world.tsx",
+          "type": "component"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "benguino-mcp-server": {
+      "command": "node",
+      "args": ["/usr/repos/mcp-server-starter/dist/server.js"]
+    }
+  }
+}

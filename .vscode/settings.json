@@ -1,0 +1,6 @@
+{
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.shellArgs.linux": [],
+  "typescript.tsdk": "./node_modules/typescript/lib",
+  "editor.formatOnSave": true
+}
